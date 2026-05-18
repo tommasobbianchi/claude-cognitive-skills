@@ -15,7 +15,12 @@ ALERT_FILE="$ALERT_DIR/inhibit.alert"
 SEEN_FILE="$ALERT_DIR/.pids/inhibit.seen-bytes"
 
 mkdir -p "$ALERT_DIR/.pids"
-: > "$SEEN_FILE" 2>/dev/null || true
+
+# Init seen-bytes a transcript size attuale: al restart NON re-legge lo storico
+# (evita alert falsi su comandi di sessioni passate già addressate).
+if [[ ! -s "$SEEN_FILE" && -f "$TRANSCRIPT" ]]; then
+    stat -c %s "$TRANSCRIPT" 2>/dev/null > "$SEEN_FILE" || echo 0 > "$SEEN_FILE"
+fi
 
 PATTERN='(git push|git reset --hard|git checkout \.|git clean -fd|rm -rf|--force|force-push|systemctl (stop|restart|disable)|kill -9|DROP TABLE|TRUNCATE|deploy|terraform apply|kubectl delete|docker rm -f|scp |rsync .*delete)'
 

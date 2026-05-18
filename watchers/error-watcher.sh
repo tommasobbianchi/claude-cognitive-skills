@@ -11,6 +11,12 @@ SEEN_FILE="$ALERT_DIR/.pids/error.seen-bytes"
 
 mkdir -p "$ALERT_DIR/.pids"
 
+# Init seen-bytes a transcript size attuale: al restart NON re-legge lo storico
+# (evita alert falsi su tool errors di sessioni passate già addressate).
+if [[ ! -s "$SEEN_FILE" && -f "$TRANSCRIPT" ]]; then
+    stat -c %s "$TRANSCRIPT" 2>/dev/null > "$SEEN_FILE" || echo 0 > "$SEEN_FILE"
+fi
+
 while true; do
     if [[ ! -f "$TRANSCRIPT" ]]; then sleep 5; continue; fi
     SEEN=$(cat "$SEEN_FILE" 2>/dev/null || echo 0)
