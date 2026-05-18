@@ -1,0 +1,12 @@
+# Local artifacts (non-shippable)
+*.bak
+*.bak-*
+.DS_Store
+*.swp
+node_modules/
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/
+.idea/
