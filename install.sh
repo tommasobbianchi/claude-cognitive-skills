@@ -30,7 +30,8 @@ mkdir -p "$SKILLS_DIR" "$WATCHERS_DIR" "$ALERTS_DIR/.pids" "$ALERTS_DIR/.logs"
 
 for skill in cognitive-flow goal-stack inhibit self-monitor error-check \
              outcome-eval cleanup-check calibrate handoff-audit \
-             cognitive-spawn cognitive-stop; do
+             cognitive-spawn cognitive-stop \
+             codemap ai-intuition; do
     SRC="$REPO_ROOT/skills/$skill"
     DST="$SKILLS_DIR/$skill"
     if [[ -d "$SRC" ]]; then

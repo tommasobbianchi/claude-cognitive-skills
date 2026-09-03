@@ -46,7 +46,7 @@ Il hook PostToolUse legge gli alert prima di ogni tool call mutativo (Bash, Edit
 Task), exit 2 + stderr → l'alert arriva al modello come system-reminder e *forza* la
 presa in carico prima di proseguire.
 
-## Le 11 skill cognitive
+## Le 11 skill di controllo
 
 | Skill | Mappa cognitiva | Ruolo |
 |---|---|---|
@@ -62,6 +62,31 @@ presa in carico prima di proseguire.
 | [`cognitive-spawn`](skills/cognitive-spawn/SKILL.md) | (executive control) | Avvia i watcher daemon all'inizio della sessione |
 | [`cognitive-stop`](skills/cognitive-stop/SKILL.md) | (executive control) | Termina i watcher |
 
+## Più due skill *generative* (v0.2.0)
+
+Le 11 skill sopra sono **controllo**: ognuna fa una domanda di verifica su una singola
+azione, già fatta o in procinto di essere fatta. Nessuna fa una domanda *generativa* sul
+sistema nel suo insieme. Guarda il diagramma di `cognitive-flow` — PRE-task, DURING,
+POST-action, PRE-handoff — non esiste una fase per "ora hai un modello: cosa predice?".
+
+Queste due riempiono quel buco. Non sono ispirate a una struttura cerebrale e non
+pretendono di esserlo: sono metodo di lavoro, in coppia.
+
+| Skill | Ruolo |
+|---|---|
+| [`codemap`](skills/codemap/SKILL.md) | **Prima** di lavorare in un codebase che non modelli già: leggi ciò che gli autori hanno scritto sul proprio codice (README, ADR, log di findings, git log), poi la spina dorsale, poi enumera le *rotte* che un input può prendere e misura quale rotta prende ciascun input reale. Il risultato è un file su disco, non appunti in testa. È un cancello: la mappa esiste o non esiste. |
+| [`ai-intuition`](skills/ai-intuition/SKILL.md) | **Dopo** la mappa, prima di scegliere il primo task: comprimi i particolari in *una* tesi e 3-6 direttrici, poi usale per **predire**. Una predizione va scritta su disco con `result: pending` *prima* del controllo — per un agente senza continuità fra turni, quella riga è l'unica prova che una predizione fosse tale e non una razionalizzazione a posteriori. |
+
+Due avvertenze oneste:
+
+- **`ai-intuition` non autorizza a dichiarare nulla di fatto.** Governa *dove guardare*,
+  mai *cosa dichiarare verificato*. Una direttrice non controllata resta un'assunzione, e
+  `calibrate` continua a valere su ogni affermazione.
+- **`codemap`/`ai-intuition` sono in tensione con i tool che ottimizzano il contesto**
+  (estrarre poche righe invece di leggere il file). Entrambe le posizioni sono corrette,
+  per compiti diversi: l'estrazione serve quando sai già cosa cerchi, la comprensione
+  quando è proprio quello che ti manca. La skill lo dice esplicitamente.
+
 ## Installazione
 
 ```bash
@@ -72,7 +97,7 @@ cd claude-cognitive-skills
 
 L'installer:
 
-1. Copia le 11 skill in `~/.claude/skills/`
+1. Copia le 13 skill in `~/.claude/skills/`
 2. Copia i watcher in `~/.claude/cognitive-watchers/`
 3. Copia il hook in `~/.claude/cognitive-watchers/post-tool-hook.sh`
 4. Patcha `~/.claude/settings.json` (additivo, backup automatico) per registrare il hook
@@ -153,6 +178,9 @@ hook è silenzioso (exit 0).
   experimental teams.
 
 ## Stato
+
+`v0.2.0` — aggiunge la coppia generativa `codemap` + `ai-intuition` (vedi sopra).
+Nessuna modifica ai watcher, al hook o alle 11 skill di controllo.
 
 `v0.1.0` — funzionante end-to-end su Linux + Claude Code 2.1.143.
 Verificato: il hook intercetta un tool call e injetta gli alert; i 3 watcher girano

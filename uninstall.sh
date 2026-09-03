@@ -21,7 +21,8 @@ fi
 # Rimuovi skill
 for skill in cognitive-flow goal-stack inhibit self-monitor error-check \
              outcome-eval cleanup-check calibrate handoff-audit \
-             cognitive-spawn cognitive-stop; do
+             cognitive-spawn cognitive-stop \
+             codemap ai-intuition; do
     rm -rf "$SKILLS_DIR/$skill"
 done
 echo "  ✓ skills removed"
