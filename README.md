@@ -87,6 +87,18 @@ Due avvertenze oneste:
   per compiti diversi: l'estrazione serve quando sai già cosa cerchi, la comprensione
   quando è proprio quello che ti manca. La skill lo dice esplicitamente.
 
+## Più una skill di progettazione: `ontology-guardrails`
+
+Le skill sopra governano *come lavora* l'agente. Questa governa *cosa gli fai costruire*
+quando l'oggetto del lavoro è a sua volta un agente, un server MCP o un hook: una tool call
+può essere sintatticamente valida e violare comunque le regole del dominio.
+
+| Skill | Ruolo |
+|---|---|
+| [`ontology-guardrails`](skills/ontology-guardrails/SKILL.md) | Glossario con un solo nome canonico per cosa → tipi e relazioni al livello più economico che funziona (Pydantic prima; RDF/SHACL/SPARQL solo se più sistemi condividono i dati) → controlli deterministici prima e dopo la tool call. Un guardrail conta solo dopo averlo visto rifiutare una chiamata ben formata ma illegale. |
+
+Distillata dal talk di Frank Coyle, *Ontologies as Guardrails for Agents* (AI Engineer, 2026).
+
 ## Installazione
 
 ```bash
@@ -178,6 +190,8 @@ hook è silenzioso (exit 0).
   experimental teams.
 
 ## Stato
+
+`main` — aggiunge `ontology-guardrails` (vedi sopra). Nessuna modifica ai watcher, al hook o alle altre skill.
 
 `v0.2.0` — aggiunge la coppia generativa `codemap` + `ai-intuition` (vedi sopra).
 Nessuna modifica ai watcher, al hook o alle 11 skill di controllo.
